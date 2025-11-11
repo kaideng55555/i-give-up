@@ -1,0 +1,74 @@
+
+
+DCK Tools — Full-Stack Monorepo Setup
+-------------------------------------
+
+Directory Structure:
+dcktools/
+├── apps/
+│   ├── interface/   → React + Vite frontend
+│   └── scope/       → Express API backend
+├── packages/
+│   └── shared/      → TypeScript types & shared utils
+└── package.json     → npm workspaces + scripts
+
+Integration Summary:
+- Frontend: uses /api/tools and /api/run via fetch
+- Backend: Express server.js serving those routes
+- Shared types: Tool defined in packages/shared/types.ts
+- Local env: VITE_API_URL=http://localhost:4000 in .env.local
+- Scripts:
+  npm run dev:interface
+  npm run dev:scope
+
+Run Locally:
+1. Terminal A:
+   npm run dev:scope       # http://localhost:4000
+
+2. Terminal B:
+   npm run dev:interface   # http://localhost:5173
+
+Deploy Interface (Vercel):solana config set --url https://api.devnet.solana.com
+- Import repo into Vercel
+- Add env var:
+  VITE_API_URL=https://your-api-domain.com
+- Vercel auto-builds and deploys
+
+Deploy Scope (Render or Railway):
+- apps/scope/server.js
+- Start command: node server.js
+- PORT: process.env.PORT
+
+NFT Drop Posts
+--------------
+
+Telegram:
+DCK GENESIS NFT DROP — OFFICIAL
+
+SNAPSHOT — OCT 31 (18:00 UTC)
+WL MINT — NOV 1 (FREE, 18:00–18:30 UTC)
+PUBLIC MINT — NOV 2 (0.25 SOL, 19:00 UTC)
+REVEAL — INSTANT
+
+Supply: 1,111 NFTs
+Chain: Solana
+Link: dcktoken.com
+
+WL: Hold ≥ 1,000 $DCK before OCT 31 @ 18:00 UTC
+Only mint from our site. Beware of fake links.
+#DCK #Solana #NFTdrop
+
+Twitter/X:
+DCK GENESIS NFT DROP
+
+SNAPSHOT — OCT 31
+WL MINT — NOV 1 (FREE)
+PUBLIC MINT — NOV 2 (0.25 SOL)
+Reveal: Instant
+
+Supply: 1,111  |  Solana
+Link: dcktoken.com
+
+WL = Hold 1,000+ $DCK by Oct 31 @ 18:00 UTC
+Built for the real ones.
+#DCK #SolanaNFT #NFTDrop #CryptoCommunity
